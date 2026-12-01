@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://www.googletagmanager.com 'sha256-VzRBE/vuTuziMJz6UOc87naPQ7p1y/PCDiAaG9SpGuU=' 'sha256-dExNUVrByXIaozNSP5UuMYhFx6ZGAmVSQDUYITQ2pxY='; style-src 'sha256-a4B73mg32lP8ToFpGAztNUUzf7fWaLLT1Z/TAKxpH+k='; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://www.googletagmanager.com 'sha256-VzRBE/vuTuziMJz6UOc87naPQ7p1y/PCDiAaG9SpGuU=' 'sha256-jAbdLBVntHdr5Iy7JtFfgvUP7VCiT6N+/KtJ/s/JctM='; style-src 'sha256-a4B73mg32lP8ToFpGAztNUUzf7fWaLLT1Z/TAKxpH+k='; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#131411"><meta name="description" content="Anjo Ligan is a digital marketing specialist and graphic designer in Dubai. Explore his work in creative production, Odoo websites, SEO and campaign measurement.">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-W5GM3LK5E3"></script>
 <script>
@@ -105,4 +105,35 @@ projects.forEach((project, index) => {
 choices.hidden = false;
 selectProject(0);
 
+
+// One event per activation. Names and destinations come only from portfolio controls.
+document.addEventListener('click', function (event) {
+  const control = event.target.closest('a[href], .choices button, .faq summary');
+  if (!control) return;
+
+  const section = control.closest('section[id], header, footer');
+  const location = section ? section.id || section.tagName.toLowerCase() : 'home';
+  const link = control.getAttribute('href');
+  let type = 'navigation';
+  let label = control.textContent.replace(/[↗↓]/g, '').trim();
+  if (control.matches('summary')) {
+    type = control.parentElement.open ? 'faq_close' : 'faq_open';
+  } else if (control.matches('button')) {
+    type = 'project_select';
+  } else if (link.startsWith('mailto:')) {
+    type = 'email_click';
+    label = 'Email contact';
+  } else if (control.hasAttribute('download')) {
+    type = 'cv_download_click';
+  } else if (link.startsWith('https://')) {
+    type = 'outbound_click';
+  }
+
+  const destination = link && !link.startsWith('mailto:') ? link : type;
+  gtag('event', 'portfolio_action', {
+    control_name: location + ' / ' + label,
+    action_type: type,
+    action_destination: destination
+  });
+});
 </script></body></html>
