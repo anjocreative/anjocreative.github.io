@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://www.googletagmanager.com 'sha256-VzRBE/vuTuziMJz6UOc87naPQ7p1y/PCDiAaG9SpGuU=' 'sha256-jAbdLBVntHdr5Iy7JtFfgvUP7VCiT6N+/KtJ/s/JctM='; style-src 'sha256-PrIHtJ85E20+Fkl0QJp+xGJLTLCFWVZ5uU4ECM3zbhY='; img-src 'self' https://www.tmahaaf.com/web/image/65744/800x600/13.jpg https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://www.googletagmanager.com 'sha256-VzRBE/vuTuziMJz6UOc87naPQ7p1y/PCDiAaG9SpGuU=' 'sha256-jAbdLBVntHdr5Iy7JtFfgvUP7VCiT6N+/KtJ/s/JctM='; style-src 'sha256-px6trLR/ajFLbu9hKAoyEB97YRZSyB3SoAudL0qFarw='; img-src 'self' https://www.tmahaaf.com/web/image/65744/800x600/13.jpg https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#131411"><meta name="description" content="Anjo Ligan is a digital marketing specialist and graphic designer in Dubai. Explore his work in creative production, Odoo websites, SEO and campaign measurement.">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-W5GM3LK5E3"></script>
 <script>
@@ -84,13 +84,35 @@ footer{padding:clamp(45px,6vw,82px) 0;flex-direction:column;align-items:stretch;
   .showroom-portrait { grid-row: 3; grid-column: 2; }
   .hero-copy > .links { margin-top: 4px; flex-wrap: wrap; }
 }
-.vclass-project-photo{display:block;width:100%;max-width:800px;height:auto;margin:24px 0 16px}
+.work-body { display: block; }
+.work .section-top { margin-bottom: 12px; padding-bottom: 16px; }
+.work .choices { flex-direction: row; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 26px; }
+.work .choices button { padding: 7px 0; border: 0; border-radius: 0; font-size: 15px; background: transparent; }
+.work .choices button[aria-pressed=true] { color: var(--ink); box-shadow: inset 0 -2px var(--ink); }
+.work .choices span { display: none; }
+#creative { display: grid; grid-template-columns: minmax(0,.95fr) minmax(0,1fr); align-items: center; gap: clamp(24px,6vw,96px); padding: 0; }
+.project-frame { width: 100%; max-width: 410px; justify-self: center; aspect-ratio: 3/4; overflow: hidden; }
+.vclass-project-photo { display: block; width: 133.333%; max-width: none; height: auto; margin-left: -16.6665%; }
+.project-story h3 { margin-top: 0; font-size: clamp(34px,4.4vw,66px); }
+.project-story p { max-width: 38ch; }
+@media(max-width: 680px) {
+  #creative { grid-template-columns: 1fr; gap: 22px; }
+  .project-frame { max-width: 340px; }
+  .work .choices { gap: 4px 14px; margin-bottom: 16px; }
+}
 </style>
 </head><body><a class="skip" href="#work">Skip to work</a>
 <header class="wrap"><a class="brand" href="#home"><span class="monogram" aria-hidden="true"></span>Anjo Ligan</a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#questions">FAQ</a><a href="#contact">Contact ↗</a></nav></header>
 <main id="home"><section class="hero" aria-labelledby="title"><div class="hero-inner wrap"><div class="hero-copy"><p class="location small">Dubai, UAE</p><h1 id="title">Anjo <em>Ligan.</em></h1><p class="lead">I’m a digital marketer and designer in Dubai. I film custom cars, build websites and run ad campaigns. I use the questions buyers ask in the showroom to decide what to show next.</p><div class="links"><a class="pill" href="#work">View selected work ↓</a><a class="quiet" href="mailto:ligan.cv@gmail.com">Email me ↗</a></div></div><img class="showroom-portrait" src="assets/anjo-showroom-portrait.jpg" width="900" height="1200" alt="Anjo holding a camera on a gimbal beside a Mercedes-Benz in the showroom" fetchpriority="high"></div></section>
 <section class="work" id="work"><div class="wrap"><div class="section-top"><h2>Selected work.</h2><span class="small">TMAHAAF / Dubai</span></div><div class="work-body"><div class="choices" aria-label="Choose a discipline" hidden></div><div class="projects" aria-live="polite">
-<article id="creative" data-label="Creative production"><span class="small">Photography &amp; design</span><h3>From the workshop to the sales floor.</h3><p>When a VIP van is ready for delivery, I have a short window to capture it. I film the seat controls in motion, photograph the cabin finishes and shoot a wide view that makes the layout clear. I turn that material into a reel, a web gallery and a brochure the sales team can share.</p><img class="vclass-project-photo" src="https://www.tmahaaf.com/web/image/65744/800x600/13.jpg" alt="Mercedes-Benz V-Class VIP conversion, project 01 from the TMAHAAF gallery" width="800" height="600" loading="lazy" decoding="async" referrerpolicy="no-referrer"><a class="project-link" href="https://www.tmahaaf.com/page/mercedes-v-class-vip-conversion">Explore the V-Class project gallery ↗</a><p class="tools">Sony ZV-E10 · Photoshop · Premiere Pro · Illustrator</p></article>
+<article id="creative" data-label="Creative production">
+  <div class="project-frame"><img class="vclass-project-photo" src="https://www.tmahaaf.com/web/image/65744/800x600/13.jpg" alt="Mercedes-Benz V-Class VIP conversion, project 01 from the TMAHAAF gallery" width="500" height="500" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+  <div class="project-story">
+    <h3>Mercedes-Benz<br>V-Class VIP conversion</h3>
+    <p>I photograph the cabin from a passenger’s perspective, then film the seat controls in use. The gallery gives buyers a closer look before they visit the showroom.</p>
+    <a class="project-link" href="https://www.tmahaaf.com/page/mercedes-v-class-vip-conversion#vclass-projects">View the project gallery ↗</a>
+  </div>
+</article>
 <article id="web" data-label="Web &amp; SEO"><span class="small">Web development</span><h3>A service page a buyer can use.</h3><p>I build Odoo pages for vehicle conversions. A buyer can see the interior options, understand which upgrades suit their model and reach the team on WhatsApp. I check the mobile layout before launch and use Search Console to investigate indexing issues afterward.</p><p class="tools">Odoo · HTML &amp; CSS · Google Search Console</p><div class="evidence"><strong>Published Odoo pages</strong><a href="https://www.tmahaaf.com/page/mercedes-v-class-vip-conversion">Explore the V-Class conversion page ↗</a><a href="https://www.tmahaaf.com/page/mercedes-v-class-vip-conversion-cost-dubai">Read the V-Class pricing guide ↗</a><a href="https://www.tmahaaf.com/page/toyota-hiace-luxury-conversion">Explore the Toyota Hiace page ↗</a></div></article>
 <article id="media" data-label="Ads &amp; analytics"><span class="small">Paid media &amp; measurement</span><h3>Follow an ad click to the enquiry button.</h3><p>I create ads for Google and Meta, then test the path a visitor takes from the ad to WhatsApp. I use Tag Manager and GA4 to verify the click event. In my reports, I distinguish those clicks from enquiries the sales team has confirmed.</p><div class="evidence"><strong>How I verify tracking</strong><p>I test the enquiry button on mobile, confirm the event in Tag Assistant, and check how it appears in GA4. I review qualified enquiries separately with sales.</p></div><p class="tools">Google Ads · Meta Ads Manager · GA4 · Google Tag Manager</p></article>
 </div></div></div></section>
